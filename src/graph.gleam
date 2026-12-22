@@ -219,19 +219,21 @@ pub fn match_any(
 /// The newly added node won't be connected to any existing node.
 ///
 pub fn insert_node(
-  graph: Graph(direction, id, value, label),
-  node: Node(id, value),
+  into graph: Graph(direction, id, value, label),
+  for id: id,
+  insert value: value,
 ) -> Graph(direction, id, value, label) {
   let Graph(graph) = graph
+  let node = Node(id, value)
   let empty_context = Context(dict.new(), node, dict.new())
-  let new_graph = dict.insert(graph, node.id, empty_context)
+  let new_graph = dict.insert(graph, id, empty_context)
   Graph(new_graph)
 }
 
 /// Adds an edge connecting two nodes in a directed graph.
 ///
 pub fn insert_directed_edge(
-  graph: Graph(Directed, id, value, label),
+  into graph: Graph(Directed, id, value, label),
   labelled label: label,
   from source: id,
   to destination: id,
@@ -244,7 +246,7 @@ pub fn insert_directed_edge(
 /// Adds an edge connecting two nodes in an undirected graph.
 ///
 pub fn insert_undirected_edge(
-  graph: Graph(Undirected, id, value, label),
+  into graph: Graph(Undirected, id, value, label),
   labelled label: label,
   between one: id,
   and other: id,
